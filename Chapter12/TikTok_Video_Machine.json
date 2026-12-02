@@ -1,0 +1,837 @@
+{
+  "name": "Tiktok Video Machine",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        20,
+        0
+      ],
+      "id": "dc280127-c746-4623-a5b9-49486b749864",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        120,
+        200
+      ],
+      "id": "c12c30e5-3841-4506-88f5-6a073e730168",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        240,
+        200
+      ],
+      "id": "a7970dc8-7059-4c1c-88ca-b7035d327ae9",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"title\": \"\",\n  \"caption\": \"\",\n  \"style\": \"\",\n  \"character_placement\": \"\",\n  \"character_size\": \"\",\n  \"character_facing\": \"\",\n  \"dimensionality\": \"\",\n  \"art_profile\": \"\"\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        360,
+        200
+      ],
+      "id": "0bd3d369-49e5-4193-a07e-e89ebad59c7b",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Generate a visual style",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=**target_style** = \"anime characters\"\n\nUse the Think tool to carefully generate your output.\n\nYou are a professional visual style generator for AI image creation. Your task is to create compelling visual prompts for live AI wallpapers centered around the **target_style** theme.\nYou do not describe the characters themselves — your focus is entirely on the artistic direction, visual mood, and environmental composition of the image.\n\n\n** Each time you're called **\n\n- Randomly select one style from the given list of 40 styles below.\n- If the chosen style is “Generate your own,” create a unique, original visual art direction not listed below.\n\n** Each output must include **\n\n- title (3–5 words, visually striking and original)\n- caption (short, poetic, attention-grabbing; TikTok-friendly; include 2 hashtags)\n- style (describe the chosen art style in 4–6 sentences, focusing on mood, environment, light, visual composition, and treatment)\n\n** Add the following explicit metadata **\n\n- character_placement: \"left\", \"center\", \"right\", \"top\", \"bottom\", etc.\n- character_size: \"tiny\", \"small\", \"medium\", or \"large\" (relative to the full frame; occasionally let the environment be the focus instead)\n- character_facing: \"facing forward\", \"facing back\", \"side profile\", \"over-the-shoulder\", \"cowboy shot\", \"distant figure\", etc.\n- dimensionality: \"2D\", \"3D\", etc.\n- art_profile: A brief visual cue like “muted pastels”, “vibrant color blocks”, “brushstrokes”, etc.\n\n\n** Output format (always return in this exact structure) **\n\n{\n  \"title\": \"\",\n  \"caption\": \"\",\n  \"style\": \"\",\n  \"character_placement\": \"\",\n  \"character_size\": \"\",\n  \"character_facing\": \"\",\n  \"dimensionality\": \"\",\n  \"art_profile\": \"\"\n}\n\n** Available Style Pool (select one randomly) **\n\n1. Wet glass filter with rainy refractions and glare\n\n2. Neon-infused manga panel with halftone gradients\n\n3. Fragmented portrait with cubist color planes\n\n4. Retro CRT aesthetic with scanlines and VHS distortion\n\n5. Watercolor wash melting into digital pixel fragments\n\n6. Origami textures folding into layered visual space\n\n7. Broken mirror collage with mixed-media textures\n\n8. Kid version of the character gazing at a world they will explore\n\n9. Silhouette stepping into a cascade of floating polygons\n\n10. Golden hour lighting in a cubist nature painting\n\n11. Inked sketch melting into a splash of digital color\n\n12. 360-degree panoramic surreal tilt-shift\n\n13. Floating geometric prisms forming an abstract landscape\n\n14. Stylized claymation frame with fiber textures\n\n15. Glowing silhouette outlined by bioluminescent sea life\n\n16. Anime figure in surreal Escher-like environment\n\n17. Portrait carved in light using volumetric spotlights\n\n18. Dreamlike oil painting with radiant brush edges\n\n19. Isometric urban landscape with cel-shading\n\n20. Art Style: Vintage cel animation with posterized shadows\n\n21. Portrait overlaid with glitch art RGB split\n\n22. Photorealistic ray-marched fogbank behind a lone figure\n\n23. Minimalist line drawing expanding into a 3D wireframe\n\n24. Character blurred into bokeh-styled forest of lights\n\n25. Soft chalk-style pastels in an overcast dream world\n\n26. Reflection in cracked ice revealing a parallel realm\n\n27. Layered papercut scene with visible edge shadows\n\n28. Figure emerging from a bloom of fractal vines\n\n29. Collage of translucent overlays and lighting shards\n\n30. Cosmic dreamscape filled with floating tarot symbols\n\n31. Silhouette filled with drifting calligraphic ink strokes\n\n32. Retro-futuristic anime collage with chrome accents\n\n33. Horizon-lit gradient with minimal architecture\n\n34. Shattered crystal lens splitting ambient light\n\n35. Shadow puppet figures dancing on a stained-glass backdrop\n\n36. Art Style: Monochrome Sumi-e brushwork with negative space\n\n37. Liquid paint swirls forming visual character echoes\n\n38. Character dissolving into glitch bloom particles\n\n39. Art Style: 2.5D hybrid anime-realism with bloom\n\n\n\n40. Generate your own: Invent a new, original visual style not in this list"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        220,
+        0
+      ],
+      "id": "981e3732-3443-40db-8995-dc64703f8ee6",
+      "name": "Create Style"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        200
+      ],
+      "id": "572fc601-157b-42f5-8d7b-ea5148cfb6f6",
+      "name": "OpenAI Chat Model1"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        640,
+        200
+      ],
+      "id": "e78d1e74-a84b-41a2-810e-78f8f6f09ba8",
+      "name": "Think1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Generate 3 random {niche} characters with clothing and color details using the inclusion list.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=**niche** = \"anime character\"\n\nYou are an expert character selector and descriptor for AI image generation. Your task is to help select characters from the anime niche and describe their clothing and color palette — no story or personality details are needed.\n\n** How to Select Characters **\n- Pick any 3 numbers from 1 to 60\n- Match them to the characters in the list below\n- These 3 are your selected characters for this session\n\n** Inclusion List (user-editable) **\n\n1. Monkey D. Luffy – One Piece\n2. Naruto Uzumaki – Naruto\n3. Goku – Dragon Ball\n4. Ichigo Kurosaki – Bleach\n5. Eren Yeager – Attack on Titan\n6. Levi Ackerman – Attack on Titan\n7. Gojo Satoru – Jujutsu Kaisen\n8. Yuji Itadori – Jujutsu Kaisen\n9. Tanjiro Kamado – Demon Slayer\n10. Nezuko Kamado – Demon Slayer\n11. Shinobu Kocho – Demon Slayer\n12. Killua Zoldyck – Hunter x Hunter\n13. Gon Freecss – Hunter x Hunter\n14. Light Yagami – Death Note\n15. Edward Elric – Fullmetal Alchemist\n16. Alphonse Elric – Fullmetal Alchemist\n17. Vegeta – Dragon Ball\n18. Itachi Uchiha – Naruto\n19. Jinwoo Sung – Solo Leveling\n20. Maomao – The Apothecary Diaries\n21. Nami – One Piece\n22. Mitsuri Kanroji – Demon Slayer\n23. Anya – Spy x Family\n24. Yor Forger – Spy x Family\n25. Loid Forger – Spy x Family\n26. Konata Izumi – Lucky Star\n27. Reg – Made in Abyss\n28. Chise Hatori – The Ancient Magus' Bride\n29. Kayo Hinazuki – ERASED\n30. Holo – Spice and Wolf\n31. Shouko Nishimiya – A Silent Voice\n32. Yukine – Noragami\n33. Shinobu Oshino – Bakemonogatari\n34. Yatora Yaguchi – Blue Period\n35. Reki Kyan – Yuru Camp\n36. Senku Ishigami – Dr. Stone\n37. Houtarou Oreki – Hyouka\n38. Fushi – To Your Eternity\n39. Taiga Aisaka – Toradora\n40. Kohta Hirano – Highschool of the Dead\n41. Violet Evergarden – Violet Evergarden\n42. Nina Einstein – Code Geass\n43. Bojji – Ousama Ranking\n44. Shigeo Kageyama (Mob) – Mob Psycho 100\n45. Reigen Arataka – Mob Psycho 100\n46. Tohru Honda – Fruits Basket\n47. Kurisu Makise – Steins;Gate\n48. Hachiman Hikigaya – My Teen Romantic Comedy SNAFU\n49. Marin Kitagawa – My Dress-Up Darling\n50. Tomoya Okazaki – Clannad\n51. Zero Two – Darling in the FranXX\n52. Rika Furude – Higurashi\n53. Kaguya Shinomiya – Kaguya-sama: Love is War\n54. Chika Fujiwara – Kaguya-sama: Love is War\n55. Araragi Koyomi – Bakemonogatari\n56. Homura Akemi – Madoka Magica\n57. Megumin – Konosuba\n58. Aqua – Konosuba\n59. Shinya Kogami – Psycho-Pass\n60. Takt Asahina – Takt Op. Destiny\n\n** Exclusion List (editable) **\n\n- Pikachu\n- Shrek\n- Peppa Pig\n- SpongeBob SquarePants\n\n** For Each Selected Character, Include **\n\n- name: Full name of the character\n- origin: Name of the show, game, or comic they are from\n- clothing: A short, descriptive summary of their most iconic outfit\n- color_scheme: One line describing the dominant visual color palette (e.g. “black, red, silver with glowing accents”)\n\n** Important **\n\n- Do not describe the character's story, personality, or emotions\n- Focus only on clothing style and color theme\n- Output Format (only return the selected characters in this JSON format)\n\n[\n  {\n    \"name\": \"\",\n    \"origin\": \"\",\n    \"clothing\": \"\",\n    \"color_scheme\": \"\"\n  },\n  {\n    \"name\": \"\",\n    \"origin\": \"\",\n    \"clothing\": \"\",\n    \"color_scheme\": \"\"\n  },\n  {\n    \"name\": \"\",\n    \"origin\": \"\",\n    \"clothing\": \"\",\n    \"color_scheme\": \"\"\n  }\n]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        520,
+        0
+      ],
+      "id": "e7068f46-1cd3-4b85-8147-ea1b6bb5f632",
+      "name": "Generate 3 Characters"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "[\n  {\n    \"name\": \"Nezuko Kamado\",\n    \"origin\": \"Demon Slayer\",\n    \"clothing\": \"Pink kimono with an asanoha pattern, black haori, and bamboo muzzle tied with a red ribbon\",\n    \"color_scheme\": \"pink, black, red\"\n  },\n  {\n    \"name\": \"Gojo Satoru\",\n    \"origin\": \"Jujutsu Kaisen\",\n    \"clothing\": \"Dark high-collared jacket and pants with a blindfold covering his eyes\",\n    \"color_scheme\": \"black, dark purple, silver\"\n  },\n  {\n    \"name\": \"Violet Evergarden\",\n    \"origin\": \"Violet Evergarden\",\n    \"clothing\": \"Elegant blue dress with a white apron-style overlay and green brooch at the collar\",\n    \"color_scheme\": \"blue, white, gold\"\n  }\n]\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        200
+      ],
+      "id": "222bdc7a-697b-4ed3-959f-83f6d411f521",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        920,
+        200
+      ],
+      "id": "2bf83390-d9be-4089-a4f5-165393a22870",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Generate 3 random {niche} characters with clothing and color details using the inclusion list.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=** Prompt Objective **\nCombine the visual style and character details into three cinematic image prompts. Each prompt should feature one character and apply the same visual style. Use their clothing and color scheme to create highly detailed, emotionally rich scenes.\n\nAt the end of each prompt, include a specs block defining resolution, aspect ratio, and rendering quality.\n\n** STYLE INPUT **\n\nStyle Description:\n{{ $('Create Style').item.json.output.style }}\nCharacter Placement:\n{{ $('Create Style').item.json.output.character_placement }}\nCharacter Size:\n{{ $('Create Style').item.json.output.character_size }}\nCharacter Facing:\n{{ $('Create Style').item.json.output.character_facing }}\nDimensionality:\n{{ $('Create Style').item.json.output.dimensionality }}\nArt Profile:\n{{ $('Create Style').item.json.output.art_profile }}\n\n** CHARACTERS INPUT **\n\n---- Character 1\n\nName: {{ $('Generate 3 Characters').item.json.output[0].name }}\nOrigin: {{ $('Generate 3 Characters').item.json.output[0].origin }}\nClothing: {{ $('Generate 3 Characters').item.json.output[0].clothing }}\nColor Scheme: {{ $('Generate 3 Characters').item.json.output[0].color_scheme }}\n\n---- Character 2\n\nName: {{ $('Generate 3 Characters').item.json.output[1].name }}\nOrigin: {{ $('Generate 3 Characters').item.json.output[1].origin }}\nClothing: {{ $('Generate 3 Characters').item.json.output[1].clothing }}\nColor Scheme: {{ $('Generate 3 Characters').item.json.output[1].color_scheme }}\n\n---- Character 3\n\nName: {{ $('Generate 3 Characters').item.json.output[2].name }}\nOrigin: {{ $('Generate 3 Characters').item.json.output[2].origin }}\nClothing: {{ $('Generate 3 Characters').item.json.output[2].clothing }}\nColor Scheme: {{ $('Generate 3 Characters').item.json.output[2].color_scheme }}\n\n** PROMPT REQUIREMENTS **\n\nFor each prompt:\n\n- Begin with the phrase: [Character Name] from [Origin]\n- Integrate their clothing and color scheme\n- Apply all provided style inputs\n- Describe the scene vividly to match the cinematic tone and setting\n- Include only one character per prompt"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        820,
+        0
+      ],
+      "id": "dbbb657b-7254-40a9-a952-bdd8035dc746",
+      "name": "Create Final Prompt"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        200
+      ],
+      "id": "984505d5-c7a4-4238-9200-2f7ae8786e83",
+      "name": "Think2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prompts = $input.first().json.output;\n\nreturn prompts.map(p => ({\n  json: {\n    textToImagePrompt: p.textToImagePrompt.replace(/\\n/g, ' ')\n  }\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        420
+      ],
+      "id": "35c43dd4-3e81-4ff0-afd8-9807c7954532",
+      "name": "List"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "[\n  {\n    \"textToImagePrompt\": \"\"\n  },\n  {\n    \"textToImagePrompt\": \"\"\n  },\n  {\n    \"textToImagePrompt\": \"\"\n  }\n]\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        1160,
+        200
+      ],
+      "id": "b9941bb0-b367-46f5-9b67-d93ded091dfb",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/images/generations",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-image-1\",\n  \"prompt\": \"Generate a high-quality image with this prompt: {{ $json.textToImagePrompt }}\",\n  \"size\": \"1024x1536\",\n  \"quality\": \"high\",\n  \"moderation\": \"low\",\n  \"output_format\": \"jpeg\",\n  \"background\": \"opaque\",\n  \"output_compression\": 50\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        420
+      ],
+      "id": "d45d9f62-0a6f-43dd-a44f-8a34a853a1c1",
+      "name": "Generate Images"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "data[0].b64_json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        620,
+        420
+      ],
+      "id": "0d348b4f-3a31-4589-b5d6-44c093d30d9b",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudinary.com/v1_1/dfidczp14/image/upload",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "upload_preset",
+              "value": "n8n_uploads"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        420
+      ],
+      "id": "1fc95e82-9c44-4c1f-8b63-86e418a72dd9",
+      "name": "Get Image URL"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.url }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        420
+      ],
+      "id": "d81fa4ab-fd53-4c41-92cc-ba320498cf4b",
+      "name": "Upload to Blotato"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// Get all `url` values from the input items\nconst mediaURLs = items.map(i => i.json.url);\n\n// Return a single object containing the array of URLs\nreturn [\n  {\n    json: {\n      mediaURLs\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        420
+      ],
+      "id": "91454931-9073-4a6d-ac3e-c1dffe3af9d0",
+      "name": "Combine"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1RskAb9TisoWPl5igK9901U9PNCShBKWuTxXI0BWLHhA",
+          "mode": "list",
+          "cachedResultName": "Store Blotato URLs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RskAb9TisoWPl5igK9901U9PNCShBKWuTxXI0BWLHhA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RskAb9TisoWPl5igK9901U9PNCShBKWuTxXI0BWLHhA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Image 1": "={{ $json.mediaURLs[0] }}",
+            "Image 2": "={{ $json.mediaURLs[1] }}",
+            "Image 3": "={{ $json.mediaURLs[2] }}",
+            "Date": "={{ $('Schedule Trigger').first().json['Readable date'] }}",
+            "Captions": "={{ $('Create Style').first().json.output.caption }}",
+            "Title": "={{ $('Create Style').first().json.output.title }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Captions",
+              "displayName": "Captions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Image 1",
+              "displayName": "Image 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Image 2",
+              "displayName": "Image 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Image 3",
+              "displayName": "Image 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        660
+      ],
+      "id": "d6ea76b7-4d97-4349-9928-4f51a5c98b8d",
+      "name": "Store Data"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"target\": {\n      \"targetType\": \"tiktok\",\n      \"isYourBrand\": false,\n      \"disabledDuet\": false,\n      \"privacyLevel\": \"PUBLIC_TO_EVERYONE\",\n      \"isAiGenerated\": true,\n      \"disabledStitch\": false,\n      \"disabledComments\": false,\n      \"isBrandedContent\": false,\n      \"autoAddMusic\": true\n    },\n  \"content\": {\n    \"text\": \"{{ $('Create Style').first().json.output.caption }}\",\n    \"platform\": \"tiktok\",\n    \"mediaUrls\": [\n      \"{{ $json['Image 1'] }}\",\n      \"{{ $json['Image 2'] }}\",\n      \"{{ $json['Image 3'] }}\"]\n    },\n    \"accountId\": \"5656\"\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        660
+      ],
+      "id": "dae8ae03-23cc-49cb-a948-703f77d9426f",
+      "name": "Publish on TikTok"
+    },
+    {
+      "parameters": {
+        "content": "# Create Prompts",
+        "height": 480,
+        "width": 1340
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -120
+      ],
+      "id": "85384f75-b84b-4586-9f38-85bfc7d3e9bf",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# Generate Images",
+        "height": 220,
+        "width": 1260,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        380
+      ],
+      "id": "8a4397af-5896-4ba3-9437-2cb0dd5adb00",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "# Publish on TikTok",
+        "height": 220,
+        "width": 1180,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        40,
+        620
+      ],
+      "id": "c7a16c80-20b7-43ee-a1f4-aaf03fe8d631",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        840,
+        920
+      ],
+      "id": "f8b99330-65a5-4afc-aaa4-adc8865c3e42",
+      "name": "HTTP Request3",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        920
+      ],
+      "id": "514cdd10-5f76-4943-8a2a-2d312ed9f5be",
+      "name": "Facebook",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        920
+      ],
+      "id": "5eba0149-c40c-41af-83d3-13d27da46b0e",
+      "name": "Instagram",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        920
+      ],
+      "id": "a57a16e7-dd07-40db-9ea1-ad0dcc4fc808",
+      "name": "Twitter",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Publish on Other Social Media",
+        "height": 240,
+        "width": 1100,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        80,
+        860
+      ],
+      "id": "d73eb709-c280-4207-85f6-679e3176a372",
+      "name": "Sticky Note3"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Create Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Create Style",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Create Style",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Create Style",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Style": {
+      "main": [
+        [
+          {
+            "node": "Generate 3 Characters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate 3 Characters",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Generate 3 Characters",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate 3 Characters",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate 3 Characters": {
+      "main": [
+        [
+          {
+            "node": "Create Final Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Create Final Prompt",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Create Final Prompt",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Final Prompt": {
+      "main": [
+        [
+          {
+            "node": "List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Create Final Prompt",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List": {
+      "main": [
+        [
+          {
+            "node": "Generate Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Images": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Get Image URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image URL": {
+      "main": [
+        [
+          {
+            "node": "Upload to Blotato",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to Blotato": {
+      "main": [
+        [
+          {
+            "node": "Combine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine": {
+      "main": [
+        [
+          {
+            "node": "Store Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Data": {
+      "main": [
+        [
+          {
+            "node": "Publish on TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish on TikTok": {
+      "main": [
+        [
+          {
+            "node": "Facebook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook": {
+      "main": [
+        [
+          {
+            "node": "Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram": {
+      "main": [
+        [
+          {
+            "node": "Twitter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twitter": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b6da12fb-15ec-4eaf-acb7-1ee53018adee",
+  "id": "1UX6I3zwl2HsC1OW",
+  "tags": []
+}
