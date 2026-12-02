@@ -35,7 +35,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://google.serper.dev/search",
+        "url": "=https://google.serper.dev/search?",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [

@@ -110,7 +110,7 @@
         -64
       ],
       "id": "bc18193e-8c33-443e-895a-0b86248e2654",
-      "name": "Airport Codes  Dates"
+      "name": "Airport Codes & Dates"
     },
     {
       "parameters": {
@@ -143,7 +143,7 @@
         128
       ],
       "id": "9c6dec6d-38d8-4fca-9b04-17c85124af16",
-      "name": "Locations  Dates"
+      "name": "Locations & Dates"
     },
     {
       "parameters": {
@@ -159,19 +159,19 @@
             },
             {
               "name": "departure_id",
-              "value": "={{ $('Airport Codes  Dates').item.json.output.origin }}"
+              "value": "={{ $('Airport Codes & Dates').item.json.output.origin }}"
             },
             {
               "name": "arrival_id",
-              "value": "={{ $('Airport Codes  Dates').item.json.output.destination }}"
+              "value": "={{ $('Airport Codes & Dates').item.json.output.destination }}"
             },
             {
               "name": "outbound_date",
-              "value": "={{ $('Airport Codes  Dates').item.json.output.departure }}"
+              "value": "={{ $('Airport Codes & Dates').item.json.output.departure }}"
             },
             {
               "name": "return_date",
-              "value": "={{ $('Airport Codes  Dates').item.json.output.return }}"
+              "value": "={{ $('Airport Codes & Dates').item.json.output.return }}"
             },
             {
               "name": "adults",
@@ -208,11 +208,11 @@
             },
             {
               "name": "check_in_date",
-              "value": "={{ $('Airport Codes  Dates').item.json.output.departure }}"
+              "value": "={{ $('Airport Codes & Dates').item.json.output.departure }}"
             },
             {
               "name": "check_out_date",
-              "value": "={{ $('Airport Codes  Dates').item.json.output.return }}"
+              "value": "={{ $('Airport Codes & Dates').item.json.output.return }}"
             },
             {
               "name": "adults",
@@ -285,7 +285,7 @@
         128
       ],
       "id": "b13cbf95-edc9-4d2e-a58b-f71a1226eddc",
-      "name": "Subject  Email"
+      "name": "Subject & Email"
     },
     {
       "parameters": {
@@ -381,7 +381,7 @@
     },
     {
       "parameters": {
-        "content": "# Create  Send Email",
+        "content": "# Create & Send Email",
         "height": 552,
         "width": 1120,
         "color": 4
@@ -412,7 +412,7 @@
       "main": [
         [
           {
-            "node": "Airport Codes  Dates",
+            "node": "Airport Codes & Dates",
             "type": "main",
             "index": 0
           }
@@ -434,7 +434,7 @@
       "ai_languageModel": [
         [
           {
-            "node": "Airport Codes  Dates",
+            "node": "Airport Codes & Dates",
             "type": "ai_languageModel",
             "index": 0
           }
@@ -445,7 +445,7 @@
       "ai_outputParser": [
         [
           {
-            "node": "Airport Codes  Dates",
+            "node": "Airport Codes & Dates",
             "type": "ai_outputParser",
             "index": 0
           }

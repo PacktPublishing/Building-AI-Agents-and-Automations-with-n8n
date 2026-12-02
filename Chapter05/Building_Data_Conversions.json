@@ -321,7 +321,7 @@
             {
               "id": "error-message-3",
               "name": "result",
-              "value": "❌ Boolean conversion needs work. Use the ternary operator: $json.isVerified  'Verified' : 'Pending'",
+              "value": "❌ Boolean conversion needs work. Use the ternary operator: $json.isVerified ? 'Verified' : 'Pending'",
               "type": "string"
             }
           ]
@@ -413,7 +413,7 @@
             {
               "id": "error-message-5",
               "name": "result",
-              "value": "❌ Registration logic needs work. Use: Number($json.scoreText) >= 80  'Senior' : 'Junior'",
+              "value": "❌ Registration logic needs work. Use: Number($json.scoreText) >= 80 ? 'Senior' : 'Junior'",
               "type": "string"
             }
           ]
@@ -693,7 +693,7 @@
     },
     {
       "parameters": {
-        "content": "## Common Conversion Patterns You'll Use \n**Safe number conversion:** `{{ Number($json.value) || 0 }}` - This converts any value to a number, but gives you zero if the conversion fails instead of breaking your workflow.\n\n**String to boolean (safe):** `{{ $json.value === 'true' }}` - This is much safer than just using Boolean() because it explicitly checks for the string \"true\" rather than treating any non-empty string as true.\n\n**Extract from object:** `{{ $json.user.department }}` - Use dot notation to pull specific values out of nested objects. This is super common when working with API responses.\n\n**Array to string:** `{{ $json.technologies.join(', ') }}` - Perfect for creating readable lists or sending array data to systems that only accept text.\n\n**String to array:** `{{ $json.techString.split(', ') }}` - The reverse operation, turning comma-separated text back into arrays you can loop through or manipulate.\n\n**Object to string:** `{{ JSON.stringify($json.user) }}` - Essential for storing complex objects in databases or sending them to APIs that expect text.\n\n**String to object:** `{{ JSON.parse($json.userDataString) }}` - Converting JSON strings back to objects so you can access their properties.\n\n**Conditional conversion:** `{{ Number($json.score) >= 80  'Senior' : 'Junior' }}` - Combining conversion with logic to create derived fields based on your business rules.\n\n**Handle null values:** `{{ $json.value || 'default' }}` - Prevents null or undefined values from breaking your workflow by providing fallbacks.\n\n**Trim whitespace:** `{{ $json.text.trim() }}` - Always use this on user input because people love to add extra spaces.",
+        "content": "## Common Conversion Patterns You'll Use \n**Safe number conversion:** `{{ Number($json.value) || 0 }}` - This converts any value to a number, but gives you zero if the conversion fails instead of breaking your workflow.\n\n**String to boolean (safe):** `{{ $json.value === 'true' }}` - This is much safer than just using Boolean() because it explicitly checks for the string \"true\" rather than treating any non-empty string as true.\n\n**Extract from object:** `{{ $json.user.department }}` - Use dot notation to pull specific values out of nested objects. This is super common when working with API responses.\n\n**Array to string:** `{{ $json.technologies.join(', ') }}` - Perfect for creating readable lists or sending array data to systems that only accept text.\n\n**String to array:** `{{ $json.techString.split(', ') }}` - The reverse operation, turning comma-separated text back into arrays you can loop through or manipulate.\n\n**Object to string:** `{{ JSON.stringify($json.user) }}` - Essential for storing complex objects in databases or sending them to APIs that expect text.\n\n**String to object:** `{{ JSON.parse($json.userDataString) }}` - Converting JSON strings back to objects so you can access their properties.\n\n**Conditional conversion:** `{{ Number($json.score) >= 80 ? 'Senior' : 'Junior' }}` - Combining conversion with logic to create derived fields based on your business rules.\n\n**Handle null values:** `{{ $json.value || 'default' }}` - Prevents null or undefined values from breaking your workflow by providing fallbacks.\n\n**Trim whitespace:** `{{ $json.text.trim() }}` - Always use this on user input because people love to add extra spaces.",
         "height": 640,
         "width": 800,
         "color": 4

@@ -4,7 +4,7 @@
     {
       "parameters": {},
       "id": "d42b4e2d-87f4-4a0e-a6c3-ab1b3501bcfa",
-      "name": "Merge GNews  NewsAPI",
+      "name": "Merge GNews & NewsAPI",
       "type": "n8n-nodes-base.merge",
       "position": [
         1960,
@@ -220,7 +220,7 @@
     },
     {
       "parameters": {
-        "content": "## Create Summarizon  Send via Telegram",
+        "content": "## Create Summarizon & Send via Telegram",
         "height": 540,
         "width": 720,
         "color": 4
@@ -262,7 +262,7 @@
       "main": [
         [
           {
-            "node": "Merge GNews  NewsAPI",
+            "node": "Merge GNews & NewsAPI",
             "type": "main",
             "index": 0
           }
@@ -273,7 +273,7 @@
       "main": [
         [
           {
-            "node": "Merge GNews  NewsAPI",
+            "node": "Merge GNews & NewsAPI",
             "type": "main",
             "index": 1
           }

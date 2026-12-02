@@ -7,10 +7,10 @@
         "formFields": {
           "values": [
             {
-              "fieldLabel": "Whats your first name"
+              "fieldLabel": "Whats your first name?"
             },
             {
-              "fieldLabel": "What's your email"
+              "fieldLabel": "What's your email?"
             },
             {
               "fieldLabel": "Please give us your feedback",

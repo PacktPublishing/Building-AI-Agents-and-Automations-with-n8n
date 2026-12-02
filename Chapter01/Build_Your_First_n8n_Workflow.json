@@ -25,7 +25,7 @@
             },
             {
               "fieldLabel": "Pytanie",
-              "placeholder": "W czym mozemy pomoc",
+              "placeholder": "W czym mozemy pomoc?",
               "requiredField": true
             }
           ]

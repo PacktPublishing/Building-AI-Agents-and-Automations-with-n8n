@@ -188,7 +188,7 @@
               "id": "da4b602a-28ca-4b0d-a747-c3d3698c3731",
               "name": "message_caption",
               "type": "string",
-              "value": "={{ $('Redirect Message Types').item.json.video & $('Redirect Message Types').item.json.video.caption || '' }}\n{{ $('Redirect Message Types').item.json.image & $('Redirect Message Types').item.json.image.caption || ''}}\n{{ $('Redirect Message Types').item.json.audio & $('Redirect Message Types').item.json.audio.caption || ''}}"
+              "value": "={{ $('Redirect Message Types').item.json.video && $('Redirect Message Types').item.json.video.caption || '' }}\n{{ $('Redirect Message Types').item.json.image && $('Redirect Message Types').item.json.image.caption || ''}}\n{{ $('Redirect Message Types').item.json.audio && $('Redirect Message Types').item.json.audio.caption || ''}}"
             },
             {
               "id": "43c6efe2-1691-4f90-a27c-3be8518fe1ff",
@@ -359,7 +359,7 @@
                       "operation": "true",
                       "singleValue": true
                     },
-                    "leftValue": "={{ $json.type == 'audio' & Boolean($json.audio) }}",
+                    "leftValue": "={{ $json.type == 'audio' && Boolean($json.audio) }}",
                     "rightValue": "audio"
                   }
                 ],

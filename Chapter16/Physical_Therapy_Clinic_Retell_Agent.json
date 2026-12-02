@@ -39,7 +39,7 @@
       {
         "instruction": {
           "type": "static_text",
-          "text": "Hello, this is Sophia. How can I assist you today"
+          "text": "Hello, this is Sophia. How can I assist you today?"
         },
         "name": "Welcome Node",
         "edges": [
@@ -62,11 +62,11 @@
             "destination_node_id": "node-1741269665403"
           },
           {
-            "condition": "User needs to talk to Physiotherapy  Rehabilitation",
+            "condition": "User needs to talk to Physiotherapy & Rehabilitation",
             "id": "edge-1741196689001",
             "transition_condition": {
               "type": "prompt",
-              "prompt": "User needs to talk to Physiotherapy  Rehabilitation"
+              "prompt": "User needs to talk to Physiotherapy & Rehabilitation"
             },
             "destination_node_id": "node-1741270005043"
           }
@@ -82,7 +82,7 @@
       {
         "instruction": {
           "type": "static_text",
-          "text": "Would you like me to book an appointment for you with Kate, our chiropractic specialist"
+          "text": "Would you like me to book an appointment for you with Kate, our chiropractic specialist?"
         },
         "model_choice": {
           "type": "cascading",
@@ -217,11 +217,11 @@
           "type": "warm_transfer",
           "public_handoff_option": {
             "type": "prompt",
-            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them"
+            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them?"
           },
           "option": {
             "type": "prompt",
-            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them"
+            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them?"
           }
         },
         "type": "transfer_call",
@@ -329,7 +329,7 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "Can I have your name, please\n"
+          "text": "Can I have your name, please?\n"
         }
       },
       {
@@ -522,7 +522,7 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "Thank you for the details.  \n\nWhat day and time work best for you"
+          "text": "Thank you for the details.  \n\nWhat day and time work best for you?"
         }
       },
       {
@@ -546,13 +546,13 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "Can I ask what symptoms you have, and if there is anything else you would like me to pass to Kate"
+          "text": "Can I ask what symptoms you have, and if there is anything else you would like me to pass to Kate?"
         }
       },
       {
         "instruction": {
           "type": "static_text",
-          "text": "Would you like me to book an appointment for you with Emily, our message therapy specialist"
+          "text": "Would you like me to book an appointment for you with Emily, our message therapy specialist?"
         },
         "model_choice": {
           "type": "cascading",
@@ -606,7 +606,7 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "What's your name and mobile number, please\n\n"
+          "text": "What's your name and mobile number, please?\n\n"
         }
       },
       {
@@ -630,7 +630,7 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "Can I ask what symptoms you have, and if there is anything else you would like me to pass to Damian"
+          "text": "Can I ask what symptoms you have, and if there is anything else you would like me to pass to Damian?"
         }
       },
       {
@@ -654,7 +654,7 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "Thank you for the details.  \n\nWhat day and time work best for you"
+          "text": "Thank you for the details.  \n\nWhat day and time work best for you?"
         }
       },
       {
@@ -727,11 +727,11 @@
           "type": "warm_transfer",
           "public_handoff_option": {
             "type": "prompt",
-            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them"
+            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them?"
           },
           "option": {
             "type": "prompt",
-            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them"
+            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them?"
           }
         },
         "type": "transfer_call",
@@ -885,7 +885,7 @@
       {
         "instruction": {
           "type": "static_text",
-          "text": "Would you like me to book an appointment for you with Rob, our physiotherapist and rehab specialist"
+          "text": "Would you like me to book an appointment for you with Rob, our physiotherapist and rehab specialist?"
         },
         "model_choice": {
           "type": "cascading",
@@ -939,7 +939,7 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "What's your name and mobile number, please\n\n"
+          "text": "What's your name and mobile number, please?\n\n"
         }
       },
       {
@@ -963,7 +963,7 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "Can I ask what symptoms you have, and if there is anything else you would like me to pass to Damian"
+          "text": "Can I ask what symptoms you have, and if there is anything else you would like me to pass to Damian?"
         }
       },
       {
@@ -987,7 +987,7 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "Thank you for the details.  \n\nWhat day and time work best for you"
+          "text": "Thank you for the details.  \n\nWhat day and time work best for you?"
         }
       },
       {
@@ -1161,11 +1161,11 @@
           "type": "warm_transfer",
           "public_handoff_option": {
             "type": "prompt",
-            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them"
+            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them?"
           },
           "option": {
             "type": "prompt",
-            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them"
+            "prompt": "Hey, you have a new lead. Their name is {{name}} and they meet all the requirements. Do you have time to talk with them?"
           }
         },
         "type": "transfer_call",
@@ -1236,7 +1236,7 @@
         },
         "instruction": {
           "type": "static_text",
-          "text": "What's your email address"
+          "text": "What's your email address?"
         }
       },
       {

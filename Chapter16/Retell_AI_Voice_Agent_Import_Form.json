@@ -8,12 +8,12 @@
         "formFields": {
           "values": [
             {
-              "fieldLabel": "What is your first name",
+              "fieldLabel": "What is your first name?",
               "placeholder": "Damian Dan",
               "requiredField": true
             },
             {
-              "fieldLabel": "What is the best phone number to reach you",
+              "fieldLabel": "What is the best phone number to reach you?",
               "placeholder": "xxxxxxx",
               "requiredField": true
             },
@@ -23,7 +23,7 @@
               "requiredField": true
             },
             {
-              "fieldLabel": "Which service are you most interested in",
+              "fieldLabel": "Which service are you most interested in?",
               "placeholder": "Intrested in AI Agents and automation services",
               "requiredField": true
             }
